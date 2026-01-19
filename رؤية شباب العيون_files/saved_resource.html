@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<!-- saved from url=(0062)https://aloyouny8997.builtwithrocket.new/#/member-registration -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <!--<base href="/">--><base href=".">
+
+    
+    <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+    <meta name="description" content="A new Flutter project.">
+
+    <!-- iOS meta tags & icons -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="persistent_project">
+    <link rel="apple-touch-icon" href="https://aloyouny8997.builtwithrocket.new/icons/Icon-192.png">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://aloyouny8997.builtwithrocket.new/favicon.png">
+
+    <title>al_oyoun_youth_vision</title>
+    <link rel="manifest" href="https://aloyouny8997.builtwithrocket.new/manifest.json?v=202601191442">
+
+    <style>
+      body {
+        background: #000;
+        margin: 0;
+        overflow: hidden;
+      }
+
+      #loading-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background-color: black;
+      }
+
+      .loader {
+        border: 6px solid rgba(255, 255, 255, 0.2);
+        border-top: 6px solid #87ceeb;
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        animation: spin 1s linear infinite;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  <script type="application/javascript" src="./main.dart.js.تنزيل"></script><link id="toast-css" rel="stylesheet" href="./toastify.css"><script async="" src="./toastify.js.تنزيل"></script><meta name="generator" content="Flutter"><meta flt-viewport="" name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><script id="flutter_console_interceptor_script">      (function() {
+        try {
+          // Debouncing and duplicate filtering for JS
+          var isSending = false;
+          var debounceTimer = null;
+          var recentLogs = new Map();
+          var pendingLogs = [];
+          var DEBOUNCE_DURATION = 500; // 500ms
+          var DUPLICATE_WINDOW = 5000; // 5 seconds
+
+          function send(type, message) {
+            if (isSending) return; // Prevent recursion during flush
+
+            try {
+              var logKey = type + ':' + String(message);
+              var now = Date.now();
+
+              // Check for duplicates within the duplicate window
+              if (recentLogs.has(logKey)) {
+                var lastSent = recentLogs.get(logKey);
+                if (now - lastSent < DUPLICATE_WINDOW) {
+                  return; // Skip duplicate within time window
+                }
+              }
+
+              // Add to pending logs
+              pendingLogs.push({
+                type: type,
+                message: String(message),
+                timestamp: new Date().toISOString(),
+                url: window.location.href,
+                logKey: logKey,
+                addedAt: now
+              });
+
+              // Cancel existing timer and start new one
+              if (debounceTimer) {
+                clearTimeout(debounceTimer);
+              }
+              debounceTimer = setTimeout(flushPendingLogs, DEBOUNCE_DURATION);
+
+            } catch (_) {
+              // Clear pending logs on error to prevent accumulation
+              pendingLogs = [];
+            }
+          }
+
+          function flushPendingLogs() {
+            if (pendingLogs.length === 0 || isSending) return;
+
+            isSending = true;
+            var now = Date.now();
+
+            try {
+              // Remove duplicates and send each unique log
+              var logsToSend = [];
+              var seen = new Set();
+
+              for (var i = 0; i < pendingLogs.length; i++) {
+                var logData = pendingLogs[i];
+                var logKey = logData.logKey;
+
+                if (!seen.has(logKey)) {
+                  seen.add(logKey);
+                  recentLogs.set(logKey, now);
+
+                  // Remove logKey from payload before sending
+                  var payload = {
+                    type: logData.type,
+                    message: logData.message,
+                    timestamp: logData.timestamp,
+                    url: logData.url
+                  };
+                  logsToSend.push(payload);
+                }
+              }
+
+              // Send all unique logs
+              var promises = [];
+              for (var j = 0; j < logsToSend.length; j++) {
+                var promise = fetch('https://aloyouny8997back.builtwithrocket.new/logs', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify(logsToSend[j])
+                }).catch(function(_) {}); // Ignore fetch errors
+                promises.push(promise);
+              }
+
+              // Wait for all requests to complete
+              Promise.all(promises).finally(function() {
+                isSending = false;
+              });
+
+              // Clean up old entries from recent logs (older than DUPLICATE_WINDOW)
+              var keysToDelete = [];
+              recentLogs.forEach(function(time, key) {
+                if (now - time > DUPLICATE_WINDOW) {
+                  keysToDelete.push(key);
+                }
+              });
+              for (var k = 0; k < keysToDelete.length; k++) {
+                recentLogs.delete(keysToDelete[k]);
+              }
+
+            } catch (_) {
+              isSending = false;
+            } finally {
+              pendingLogs = []; // Clear pending logs
+              debounceTimer = null;
+            }
+          }
+
+          // Capture Dart prints in debug (DDC)
+          try {
+      var originalDartPrint = window.dartPrint;
+      window.dartPrint = function (message) {
+        // Call original dartPrint first - more robust calling
+        try {
+          if (originalDartPrint && typeof originalDartPrint === "function") {
+            originalDartPrint.call(window, message);
+          } else {
+            // Fallback to console.log if originalDartPrint not available
+            console.log(message);
+          }
+        } catch (_) {
+          // Fallback if original fails
+          console.log(message);
+        }
+        send("CONSOLE_LOG", message);
+      };
+    } catch (_) {}
+
+          // Capture console methods (release/profile and any JS logs)
+          var originalLog = console.log;
+          var originalError = console.error;
+          var originalWarn = console.warn;
+          var originalInfo = console.info;
+          var originalDebug = console.debug;
+
+          console.log = function() {
+            originalLog.apply(console, arguments);
+            try { send('CONSOLE_LOG', Array.prototype.join.call(arguments, ' ')); } catch(_) {}
+          };
+          console.error = function() {
+            originalError.apply(console, arguments);
+            try { send('CONSOLE_ERROR', Array.prototype.join.call(arguments, ' ')); } catch(_) {}
+          };
+          console.warn = function() {
+            originalWarn.apply(console, arguments);
+            try { send('CONSOLE_WARN', Array.prototype.join.call(arguments, ' ')); } catch(_) {}
+          };
+          console.info = function() {
+            originalInfo.apply(console, arguments);
+            try { send('CONSOLE_INFO', Array.prototype.join.call(arguments, ' ')); } catch(_) {}
+          };
+          console.debug = function() {
+            originalDebug.apply(console, arguments);
+            try { send('CONSOLE_DEBUG', Array.prototype.join.call(arguments, ' ')); } catch(_) {}
+          };
+        } catch (_) { /* noop */ }
+      })();
+    </script></head>
+  <body style="background-color: black; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0px; position: fixed; inset: 0px; overflow: hidden; padding: 0px; user-select: none; touch-action: none;" flt-embedding="full-page" flt-renderer="canvaskit" flt-build-mode="release" spellcheck="false"><flt-semantics-placeholder role="button" aria-live="polite" tabindex="0" aria-label="Enable accessibility" style="position: absolute; left: -1px; top: -1px; width: 1px; height: 1px;"></flt-semantics-placeholder>
+    <!-- Loader Container -->
+    <div id="loading-container" style="display: none;">
+      <div class="loader"></div>
+    </div>
+
+     <script>
+      (function () {
+        window.parent.postMessage({ type: "LOADING_STARTED", }, "*");
+      })();
+    </script>
+
+    <script>
+      // Unregister any existing service workers to prevent caching issues
+      // This ensures fresh builds are always loaded instead of cached versions
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistrations().then(function(registrations) {
+          for(let registration of registrations) {
+            registration.unregister().then(function(success) {
+              if (success) {
+                console.log('Service worker unregistered successfully');
+              }
+            }).catch(function(error) {
+              console.error('Error unregistering service worker:', error);
+            });
+          }
+        }).catch(function(error) {
+          console.error('Error getting service worker registrations:', error);
+        });
+      }
+    </script>
+    <script src="./flutter_bootstrap.js.تنزيل" async=""></script>
+
+    <script>
+
+      function removeLoader() {
+        var loader = document.getElementById("loading-container");
+        if (loader) {
+          loader.style.display = "none";
+        }
+      }
+
+      window.addEventListener("flutter-first-frame", function () {
+        removeLoader();
+        window.parent.postMessage({ type: "LOADING_COMPLETED", }, "*");
+      });
+
+    </script>
+
+    <script>
+      // Navigation tracking
+      (function (history) {
+        const pushState = history.pushState;
+        const replaceState = history.replaceState;
+
+        function logNavigation(method, url) {
+          // console.log(`[IN FLUTTER APP] - Navigated (${method}): ${url}`);
+          window.parent.postMessage({ type: "NAVIGATION", method, url }, "*");
+        }
+
+        history.pushState = function (state, title, url) {
+          logNavigation("pushState", url);
+          return pushState.apply(history, arguments);
+        };
+
+        history.replaceState = function (state, title, url) {
+          logNavigation("replaceState", url);
+          return replaceState.apply(history, arguments);
+        };
+
+        window.addEventListener("popstate", function (event) {
+          logNavigation("popstate", location.href);
+        });
+      })(window.history);
+    </script>
+
+    <!-- Plugin initialization code will be injected into flutter_plugins.js -->
+    <script src="./flutter_plugins.js.تنزيل" defer=""></script>
+    <script type="module" src="./rocket-shot.js.تنزيل"></script>
+  
+
+<flt-announcement-host><flt-announcement-polite aria-live="polite" style="position: fixed; overflow: hidden; transform: translate(-99999px, -99999px); width: 1px; height: 1px;"></flt-announcement-polite><flt-announcement-assertive aria-live="assertive" style="position: fixed; overflow: hidden; transform: translate(-99999px, -99999px); width: 1px; height: 1px;"></flt-announcement-assertive></flt-announcement-host><flt-image-picker-inputs id="__image_picker_web-file-input"></flt-image-picker-inputs><flutter-view flt-view-id="0" tabindex="0" style="position: absolute; inset: 0px; width: 412px; height: 893px;"><flt-glass-pane><template shadowrootmode="open"><flt-scene-host style="pointer-events: none;"><flt-scene></flt-scene></flt-scene-host><style id="flt-internals-stylesheet"> flt-scene-host {  font: normal normal 14px sans-serif;} flt-semantics input[type=range] {  appearance: none;  -webkit-appearance: none;  width: 100%;  position: absolute;  border: none;  top: 0;  right: 0;  bottom: 0;  left: 0;} input::selection {  background-color: transparent;} textarea::selection {  background-color: transparent;} flt-semantics input, flt-semantics textarea, flt-semantics [contentEditable="true"] {  caret-color: transparent;} .flt-text-editing::placeholder {  opacity: 0;}:focus { outline: none;} .transparentTextEditing:-webkit-autofill, .transparentTextEditing:-webkit-autofill:hover, .transparentTextEditing:-webkit-autofill:focus, .transparentTextEditing:-webkit-autofill:active {  opacity: 0 !important;}</style></template></flt-glass-pane><flt-text-editing-host></flt-text-editing-host><flt-semantics-host style="position: absolute; transform-origin: 0px 0px 0px; transform: scale(1);"></flt-semantics-host><style id="flt-text-editing-stylesheet">flutter-view flt-scene-host {  font: normal normal 14px sans-serif;}flutter-view flt-semantics input[type=range] {  appearance: none;  -webkit-appearance: none;  width: 100%;  position: absolute;  border: none;  top: 0;  right: 0;  bottom: 0;  left: 0;}flutter-view input::selection {  background-color: transparent;}flutter-view textarea::selection {  background-color: transparent;}flutter-view flt-semantics input,flutter-view flt-semantics textarea,flutter-view flt-semantics [contentEditable="true"] {  caret-color: transparent;}flutter-view .flt-text-editing::placeholder {  opacity: 0;}flutter-view:focus { outline: none;}flutter-view .transparentTextEditing:-webkit-autofill,flutter-view .transparentTextEditing:-webkit-autofill:hover,flutter-view .transparentTextEditing:-webkit-autofill:focus,flutter-view .transparentTextEditing:-webkit-autofill:active {  opacity: 0 !important;}</style></flutter-view></body></html>
